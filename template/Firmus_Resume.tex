@@ -1,0 +1,241 @@
+%-------------------------
+% Resume in LaTeX
+% Two-column layout: section labels on the left, content on the right,
+% hairline rules between sections. Black-and-white, ATS-friendly.
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Ubuntu}[
+    Path=fonts/,
+    Extension=.ttf,
+    UprightFont=Ubuntu-Regular,
+    BoldFont=Ubuntu-Bold,
+    ItalicFont=Ubuntu-Italic,
+    BoldItalicFont=Ubuntu-BoldItalic,
+    Numbers=Monospaced
+]
+\usepackage{enumitem}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\usepackage{changepage}
+\usepackage{graphicx}
+\usepackage{needspace}
+
+\geometry{
+    letterpaper,
+    left=0.7in,
+    right=0.7in,
+    top=0.7in,
+    bottom=0.65in
+}
+
+\definecolor{accent}{HTML}{000000}
+\definecolor{subtle}{HTML}{3F3F3F}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent
+}
+
+\pagestyle{empty}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=4pt, itemsep=2pt, parsep=0pt, label=\textbullet}
+
+%-------- Layout machinery --------
+% Each section is a resumesection environment: a hairline rule (except before
+% the first section), then content indented by \labelw. The section label is
+% hung into the left margin on the first line of the first entry.
+\newlength{\labelw}
+\setlength{\labelw}{1.45in}
+\newlength{\nextgap}
+\newcounter{secn}
+\newcommand{\sectionlabel}{}
+
+% Starts an entry: vertical gap, then the pending section label (if any)
+\newcommand{\entrystart}{%
+  \par\vspace{\nextgap}\global\nextgap=9pt\relax\noindent
+  \ifx\sectionlabel\empty\else
+    \kern-\labelw
+    \parbox[t]{\dimexpr\labelw-1em\relax}{\raggedright\small\bfseries\addfontfeatures{LetterSpace=0.5}\sectionlabel}%
+    \kern1em
+    \global\let\sectionlabel\empty
+  \fi
+}
+
+% #1=LABEL (write in capitals)
+\newenvironment{resumesection}[1]{%
+  \par\needspace{6\baselineskip}%
+  \stepcounter{secn}%
+  \ifnum\value{secn}>1
+    \par\vspace{11pt}\noindent\hspace*{\labelw}\rule{\dimexpr\linewidth-\labelw\relax}{0.5pt}\par\vspace{11pt}%
+  \fi
+  \gdef\sectionlabel{#1}\global\nextgap=0pt\relax
+  \begin{adjustwidth}{\labelw}{0pt}%
+}{%
+  \end{adjustwidth}\par
+}
+
+%-------- Entry macros --------
+% #1=icon path (unused)  #2=company  #3=location  #4=role  #5=dates
+\newcommand{\jobheading}[5]{%
+  \par\needspace{5\baselineskip}%
+  \entrystart\textbf{#4\ \textbar\ #5}\\[2pt]
+  {\small\textcolor{subtle}{#2, #3}\par}
+  \vspace{-1pt}
+}
+
+% #1=title  #2=date
+\newcommand{\plainheading}[2]{%
+  \entrystart\textbf{#1\ \textbar\ #2}\par
+  \global\nextgap=6pt\relax
+}
+
+% #1=icon path (unused)  #2=title  #3=date (optional, may be empty)
+\newcommand{\iconentry}[3]{%
+  \entrystart #2\if\relax\detokenize{#3}\relax\else\ \textbar\ \textbf{#3}\fi\par
+  \global\nextgap=5pt\relax
+}
+
+% #1=title  #2=date
+\newcommand{\projheading}[2]{%
+  \entrystart\textbf{#1\ \textbar\ #2}\par
+}
+
+% #1=icon path (unused)  #2=school/degree  #3=detail  #4=dates (optional, may be empty)
+\newcommand{\eduheading}[4]{%
+  \entrystart\textbf{#2\if\relax\detokenize{#4}\relax\else\ \textbar\ #4\fi}\\[2pt]
+  {\small\textcolor{subtle}{#3}\par}
+}
+
+% Sub-role heading within a single job entry (e.g. dual-hat responsibilities)
+\newcommand{\subrole}[1]{%
+  \par\vspace{4pt}\noindent{\small\itshape\color{subtle}#1}\par\vspace{-1pt}%
+}
+
+% Highlight tag row beneath job/project title --- appears outside bullet list
+% #1=label (e.g. Stack, Focus)  #2=content
+\newcommand{\stackline}[2]{%
+  \par\vspace{4pt}\noindent
+  {\small\textbf{#1:}~\textcolor{subtle}{#2}\par}
+  \vspace{1pt}
+}
+
+% Skills row: #1=category  #2=items
+\newcommand{\skillrow}[2]{%
+  \entrystart{\small\textbf{#1:} #2\par}
+  \global\nextgap=5pt\relax
+}
+
+\begin{document}
+
+%-------- HEADER --------
+\noindent{\fontsize{27}{31}\selectfont\bfseries Sajid Pervez}\hfill{\large Senior Security Engineer, Application}\par
+\vspace{22pt}
+
+%-------- CONTACT --------
+\begin{resumesection}{CONTACT}
+\entrystart
+\begin{minipage}[t]{0.5\linewidth}\small
+  \textbf{Phone}: 0469 366 692\\
+  \textbf{Email}: \href{mailto:sajid@sajidpervez.com}{sajid@sajidpervez.com}
+\end{minipage}%
+\begin{minipage}[t]{0.5\linewidth}\small
+  \textbf{LinkedIn}: \href{https://linkedin.com/in/sajidpervez}{linkedin.com/in/sajidpervez}\\
+  \textbf{Location}: Melbourne, VIC
+\end{minipage}
+\end{resumesection}
+
+%-------- SUMMARY --------
+\begin{resumesection}{SUMMARY}
+\entrystart\small Application security engineer with 10+ years in application and product security, preceded by a decade building PKI and strong-authentication systems. Security lead for production AI products at MYOB, with 4+ years threat modelling cloud APIs and service-to-service architectures, and SAST, SCA and DAST gates rolled out across Jenkins, Azure DevOps, Bamboo and AWS CodePipeline. Automates reporting and dependency uplift in Python and Bash.\par
+\end{resumesection}
+
+%-------- EXPERIENCE --------
+\begin{resumesection}{EXPERIENCE}
+
+\jobheading{icons/company.png}{MYOB}{Melbourne, VIC}{Principal AI Security Engineer}{May 2025 -- Present}
+\begin{itemize}
+    \small
+    \item Lead security on production AI releases serving up to 600K customers: an AI chatbot, AI business insights (BAS generation), and an external MCP server.
+    \item Write the security requirements and control sets for AI products, agents, and MCP servers: prompt injection, data exposure, tool allow-listing, model evasion, and data poisoning.
+    \item Run AI threat and risk assessments (OWASP LLM Top 10, MITRE ATLAS). Integrated Promptfoo and PyRIT into the AI chatbot's CI pipeline for automated LLM red-teaming, and Promptfoo into the MCP server's Buildkite pipeline for MCP security testing.
+    \item Define policy-as-code guardrails and reference patterns, and wrote the security prompts engineers use in agentic IDEs for secure code and MCP configuration review.
+\end{itemize}
+
+\jobheading{icons/company.png}{MYOB}{Melbourne, VIC}{Principal Product Security Engineer}{Jun 2022 -- Apr 2025}
+\begin{itemize}
+    \small
+    \item Led threat modelling of cloud APIs, AWS deployments, and architectures with STRIDE, OWASP Top 10, and CWE/SANS Top 25, including service-to-service designs and tenant isolation.
+    \item Led the CNAPP proof of value (Wiz vs Orca) behind the org-wide roll-out, and moved vulnerability management from Nucleus to Wiz.
+    \item Reported vulnerability metrics every fortnight to leadership and engineering managers, and helped teams meet their security SLAs.
+    \item Helped roll out Dependabot organisation-wide: dependency graph, alerts to owning teams, and automated security-update pull requests.
+    \item Defined Low Bar Security Requirements and secure-by-default patterns; product security lead in incident channels alongside SecOps.
+\end{itemize}
+
+\jobheading{icons/company.png}{NBN Australia}{Australia}{Application Security Lead}{Sep 2020 -- Jun 2022}
+\begin{itemize}
+    \small
+    \item Rolled out SAST (Micro Focus Fortify in Jenkins) and SCA (GitHub, Dependabot) to about 40 critical applications; initial scans surfaced many critical and high findings, reported to owning teams with Python-built reporting.
+    \item Uplifted practices with OWASP SAMM, the NIST software security framework, and Essential Eight; ran secure code reviews in Java Spring, JavaScript, and Python.
+    \item Ran the security champion program and Secure Code Warrior roll-out.
+\end{itemize}
+
+\jobheading{icons/company.png}{AGL Energy}{Australia}{Application Security Engineer}{Aug 2019 -- Sep 2020}
+\begin{itemize}
+    \small
+    \item Led the SAST, SCA, DAST, and vulnerability-management vendor evaluation (Checkmarx, Snyk, Veracode, Fortify); it surfaced many critical and high findings, reported to the teams.
+    \item Designed Azure DevOps security scanning: an open-source SCA pattern (OWASP Dependency-Track) with pipeline scans integrated into DefectDojo through its APIs.
+    \item Rolled out Nucleus, self-service WebInspect DAST for developers, Dependabot, and a secure SDLC operating model.
+\end{itemize}
+
+\jobheading{icons/company.png}{Telstra}{Australia}{Application Security Consultant}{Apr 2018 -- Aug 2019}
+\begin{itemize}
+    \small
+    \item Integrated Checkmarx SAST and SourceClear SCA into Bamboo and AWS CodeBuild/CodePipeline, and wrote triage and remediation guidance and reporting for development teams.
+\end{itemize}
+
+\plainheading{Senior TS Advisor / PCI QSA, UL Transaction Security}{Oct 2015 -- Mar 2018}
+\plainheading{PKI \& Strong Authentication Developer/Consultant, Overseas}{Aug 2005 -- Apr 2015}
+\end{resumesection}
+
+%-------- EDUCATION --------
+\begin{resumesection}{EDUCATION}
+\eduheading{icons/edu.png}{Master of Computer Science}{Postgraduate degree}{2008}
+\eduheading{icons/edu.png}{Bachelor of Computer Science}{Undergraduate degree}{2005}
+\end{resumesection}
+
+%-------- CERTIFICATIONS --------
+\begin{resumesection}{CERTIFICATIONS}
+\iconentry{icons/cert.png}{\textbf{CISSP} \quad$\cdot$\quad \textbf{CSSLP} \quad$\cdot$\quad \textbf{AWS Certified Security -- Specialty} \quad$\cdot$\quad \textbf{PCI QSA} \quad$\cdot$\quad \textbf{PA-DSS QSA}}{}
+\iconentry{icons/cert.png}{Certified PKI Professional (Symantec) \quad$\cdot$\quad Web Application Security Tester}{}
+\end{resumesection}
+
+%-------- SKILLS --------
+\begin{resumesection}{SKILLS}
+\skillrow{Application, API \& AI Security}{Threat modelling (STRIDE, PyTM, Threagile), secure design and code review, OWASP Top 10, OWASP API Security, OWASP LLM Top 10, MITRE ATLAS, tenant isolation, authentication and authorisation, prompt injection, MCP and agent security, AI red teaming (Promptfoo, PyRIT)}
+\skillrow{CI/CD Security \& Vulnerability Mgmt}{SAST (Fortify, Checkmarx), SCA (Dependabot, Dependency-Track, Snyk), DAST (WebInspect, ZAP, Burp), secrets detection (TruffleHog, Gitleaks), SBOM generation, Jenkins, Azure DevOps, Bamboo, AWS CodePipeline, DefectDojo, Nucleus, Wiz, Orca}
+\skillrow{Frameworks \& Cloud}{OWASP SAMM, NIST CSF, NIST SSDF, ISM, Essential Eight, PCI DSS, AWS (Security Hub, GuardDuty, IAM, KMS, WAF)}
+\skillrow{Programming}{Python, Bash, JavaScript/Node.js, C\#/.NET, Java, PHP}
+\end{resumesection}
+
+%-------- PROJECTS --------
+\begin{resumesection}{PROJECTS}
+\projheading{Security agent harness}{Personal project}
+\begin{itemize}
+    \small
+    \item Built a harness that runs open-source agentic security scanners from one place: teams onboard their repositories, watch scans run, and review the results. Runs the safe-anything harness today and is designed to take others.
+    \item Model-agnostic: runs on OpenRouter today and is designed to take AWS Bedrock or Azure AI Foundry models.
+\end{itemize}
+\projheading{Security education tool}{Personal project}
+\begin{itemize}
+    \small
+    \item Built a ticker that shows an organisation's AppSec practices on meeting-room screens and laptops (via a Chrome extension), keeping secure practices visible to engineering teams.
+\end{itemize}
+\end{resumesection}
+
+\end{document}

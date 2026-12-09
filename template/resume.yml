@@ -1,5 +1,5 @@
-variant: firmus-senior-security-engineer-application
-label: Firmus — Senior Security Engineer, Application
+variant: general
+label: AI Security Principal
 author: "Sajid Pervez"
-template: "Firmus_Resume.tex"
-output: "Sajid_Pervez_Firmus_Senior_Security_Engineer_Application"
+template: "Template_Resume.tex"
+output: "Sajid_Pervez_AI_Security"

@@ -1,5 +1,5 @@
-variant: general
-label: AI Security Principal
+variant: supabase-product-security-engineer
+label: Supabase — Product Security Engineer
 author: "Sajid Pervez"
-template: "Template_Resume.tex"
-output: "Sajid_Pervez_AI_Security"
+template: "Supabase_Resume.tex"
+output: "Sajid_Pervez_Supabase_Product_Security_Engineer"

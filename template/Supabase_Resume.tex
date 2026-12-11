@@ -152,7 +152,7 @@
 
 %-------- SUMMARY --------
 \begin{resumesection}{SUMMARY}
-\entrystart\small Product security engineer with 10+ years in application security, currently security lead for production AI products (up to 600K customers) at MYOB. Threat models and reviews designs with engineering teams across authentication, JWT and on-behalf-of tokens, RBAC and Postgres row-level security, and ships guardrails engineers use by default: coding-agent security rules, threat-modelling skills, AI gateway guardrails, and Dependabot.\par
+\entrystart\small Product security engineer with 10+ years in application security, currently security lead for production AI products (up to 600K customers) at MYOB. Threat models and reviews designs with engineering teams across authentication, JWT and on-behalf-of tokens, RBAC and Postgres row-level security, and ships guardrails engineers use by default: coding-agent security rules, threat-modelling skills, AI gateway guardrails, and Dependabot. Author of the agent token-delegation paper adopted as an architecture ADR.\par
 \end{resumesection}
 
 %-------- EXPERIENCE --------
@@ -162,20 +162,20 @@
 \begin{itemize}
     \small
     \item Lead security on production AI releases serving up to 600K customers: an AI chatbot, AI business insights (BAS generation), and an external MCP server.
-    \item Wrote the paper on the auth model and proposed on-behalf-of (OBO) tokens so AI agents act with a tightly scoped token for the signed-in user; the architecture team adopted it as an ADR and it became a standard pattern.
-    \item Built the secure-coding rules that coding agents follow, threat-modelling skills that apply corporate security controls and policy so developers can run quick threat models, and a distributed skill for threat modelling MCP servers.
-    \item Helped the AI platform team turn on default guardrails for every product using the inference gateway, and write security requirements for AI products, agents, and MCP servers (OWASP LLM Top 10, MITRE ATLAS).
+    \item Wrote the auth-model paper proposing on-behalf-of (OBO) tokens, so AI agents act with a tightly scoped token for the signed-in user; the architecture team adopted it as an ADR and a standard pattern.
+    \item Built the secure-coding rules coding agents apply automatically, threat-modelling skills that let developers run quick threat models against corporate controls, and a distributed skill for threat modelling MCP servers.
+    \item Helped the AI platform team turn on guardrails by default for every product using the inference gateway, and wrote security requirements for AI products, agents, and MCP servers.
     \item Integrated Promptfoo and PyRIT into the AI chatbot's CI pipeline and Promptfoo into the MCP server's Buildkite pipeline for automated security testing.
 \end{itemize}
 
 \jobheading{icons/company.png}{MYOB}{Melbourne, VIC}{Principal Product Security Engineer}{Jun 2022 -- Apr 2025}
 \begin{itemize}
     \small
-    \item Led threat modelling and security design reviews of cloud APIs, AWS deployments, and product features with STRIDE, OWASP Top 10, and CWE/SANS Top 25, including service-to-service designs and tenant isolation.
+    \item Led threat modelling and security design reviews of cloud APIs, AWS deployments, and product features (STRIDE, OWASP Top 10), including service-to-service designs and tenant isolation.
     \item Required row-level security at the database layer for Postgres-backed features, and built subject-object matrices for RBAC models.
     \item Reviewed BFF and API designs with engineering teams, covering JWT token handling, sessions, and secrets.
-    \item Triaged and validated externally reported findings (two from bug bounty hunters in four years), ticketing each for the owning team. Escalated a serious authorization bypass found by Wiz to the CISO and product manager (fixed in about 48 hours), and downgraded reports that triage showed were not critical.
-    \item Led a P2 incident after SAST found a hardcoded encryption key in a legacy payroll product's production code, which an internal attacker could use to extract portal passwords from the desktop database. Investigated with the team and led the fix: removed hardcoded keys and moved passwords to salted hashing.
+    \item Triaged and validated externally reported findings, including bug bounty reports, and ticketed each for the owning team. Escalated a serious authorization bypass to the CISO and product manager (fixed in about 48 hours); downgraded reports that triage showed were not critical.
+    \item Led a P2 incident after SAST found a hardcoded cryptographic key in a legacy desktop product's production code; investigated with the team and led the fix, removing the keys and moving passwords to salted hashing.
     \item Wrote Low Bar Security Requirements and helped roll out Dependabot organisation-wide, and led the Wiz vs Orca CNAPP proof of value.
 \end{itemize}
 
